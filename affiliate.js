@@ -20,11 +20,11 @@
     links: {
       // スマホ
       'mobile:docomo': '', 'mobile:ahamo': '', 'mobile:au': '', 'mobile:uq': '', 'mobile:povo': '',
-      'mobile:softbank': '', 'mobile:ymobile': '', 'mobile:linemo': '', 'mobile:rakuten': '', 'mobile:iijmio': '',
+      'mobile:softbank': '', 'mobile:ymobile': '', 'mobile:linemo': '', 'mobile:rakuten': 'https://hb.afl.rakuten.co.jp/hsc/5a2a9d3d.5cc6f5a9.58efc571.8d3596f6/?link_type=hybrid_url&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJoeWJyaWRfdXJsIiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MjM3Nzg5NSwiYW1wIjpmYWxzZX0%3D', 'mobile:iijmio': '',
       'mobile:mineo': '', 'mobile:nihontsushin': '', 'mobile:biglobe-mobile': '',
       // 光回線
-      'hikari:docomo-hikari': '', 'hikari:softbank-hikari': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6HZEAI+348K+1BN3TU', 'hikari:au-hikari': '', 'hikari:biglobe-hikari': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6NXQCA+B4+2N9S82',
-      'hikari:rakuten-hikari': '', 'hikari:iij-hikari': '', 'hikari:sonet-hikari': '', 'hikari:en-hikari': '', 'hikari:nuro': '',
+      'hikari:docomo-hikari': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6MQV4Q+5WUS+5YRHE', 'hikari:softbank-hikari': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6HZEAI+348K+1BN3TU', 'hikari:au-hikari': '', 'hikari:biglobe-hikari': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6NXQCA+B4+2N9S82',
+      'hikari:rakuten-hikari': '', 'hikari:iij-hikari': '', 'hikari:sonet-hikari': '', 'hikari:en-hikari': '', 'hikari:nuro': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+7119NE+2VMU+5YJRM',
       'hikari:eo-hikari': '', 'hikari:commufa': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6NCAQI+5JPQ+5ZEMQ', 'hikari:pikara': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6KYKBE+348K+1ZG8B6', 'hikari:megaegg': 'https://px.a8.net/svt/ejp?a8mat=4BGK84+6KD4PM+348K+2BCWEQ', 'hikari:bbiq': '',
       // 電気
       'electric:au-denki': '', 'electric:softbank-denki': '', 'electric:docomo-denki': '', 'electric:rakuten-denki': '',
