@@ -42,23 +42,20 @@ test('家族1人ずつ別の会社にする案も計算される', () => {
   assert.ok(r.results.some((x) => new Set(x.combo.mobile).size > 1));
 });
 
-test('ソフトバンク光＋ソフトバンク：おうち割 光セットが1人ずつ・オプション代・応援割（新規のみ）', () => {
-  // 今の光回線が「その他」（光コラボではない）→ 新規扱い。応援割は今の回線の証明が要るので「なし」の人は対象外
-  const r = E.compare(baseInput({ hikari: { use: true, current: 'other', currentMonthly: '', cancelFee: 0 } }), data);
+test('ソフトバンク光＋ソフトバンク：おうち割 光セットが1人ずつ・オプション代・代理店の特典（新規のみ）', () => {
+  // 今の光回線が「その他」（光コラボではない）→ 新規扱い。代理店の新規特典（newOnly）は事業者変更の人は対象外
+  const links = { 'hikari:softbank-hikari': 'https://example.com/a8' };
+  const withLink = { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today: '2026-11-23', links };
+  const r = E.compare(baseInput({ hikari: { use: true, current: 'other', currentMonthly: '', cancelFee: 0 }, options: withLink }), data);
   const x = find(r, (y) => allSame('softbank')(y) && y.combo.hikari === 'softbank-hikari');
   assert.strictEqual(x.items.filter((i) => i.label.startsWith('おうち割 光セット')).length, 2);
   assert.ok(x.items.some((i) => i.label.startsWith('おうち割に必要な光の指定オプション代')));
-  // マンションは月550円、課金開始から7か月目以降なので24か月の比較では18か月分
-  const ouen = x.items.find((i) => i.label.startsWith('ソフトバンク光 超おうち応援割'));
-  assert.strictEqual(ouen.amount, -550 * 18);
-  const house = E.compare(baseInput({ housing: 'house', hikari: { use: true, current: 'other', currentMonthly: '', cancelFee: 0 } }), data);
-  const none = find(E.compare(baseInput({ hikari: { use: true, current: 'none', currentMonthly: '', cancelFee: 0 } }), data), (y) => allSame('softbank')(y) && y.combo.hikari === 'softbank-hikari');
-  assert.ok(!none.items.some((i) => i.label.startsWith('ソフトバンク光 超おうち応援割')));
-  // 事業者変更（ドコモ光から）は応援割の対象外
-  const henkou = find(E.compare(baseInput(), data), (y) => allSame('softbank')(y) && y.combo.hikari === 'softbank-hikari');
-  assert.ok(!henkou.items.some((i) => i.label.startsWith('ソフトバンク光 超おうち応援割')));
-  const xh = find(house, (y) => allSame('softbank')(y) && y.combo.hikari === 'softbank-hikari');
-  assert.strictEqual(xh.items.find((i) => i.label.startsWith('ソフトバンク光 超おうち応援割')).amount, -880 * 18);
+  const isNew = (y) => y.items.some((i) => i.label.startsWith('ソフトバンク光 代理店キャッシュバック（新規）'));
+  const isHenkou = (y) => y.items.some((i) => i.label.startsWith('ソフトバンク光 代理店キャッシュバック（転用・事業者変更）'));
+  assert.ok(isNew(x) && !isHenkou(x));
+  // 事業者変更（ドコモ光から）は新規の特典の対象外で、転用・事業者変更の特典になる
+  const henkou = find(E.compare(baseInput({ options: withLink }), data), (y) => allSame('softbank')(y) && y.combo.hikari === 'softbank-hikari');
+  assert.ok(!isNew(henkou) && isHenkou(henkou));
 });
 
 test('ワイモバイルの家族割は2人目からで、おうち割とは重ならない', () => {
@@ -145,8 +142,8 @@ test('申請が必要な特典の扱いを選べる（NURO光）', () => {
     const it = x.items.find((i) => i.label.startsWith('NURO光 キャッシュバック'));
     return it ? it.amount : 0;
   };
-  assert.strictEqual(pick('full'), -15000); // 15,000円（11/30まで）
-  assert.strictEqual(pick('half'), -7500);
+  assert.strictEqual(pick('full'), -10000); // 10,000円（2.5ギガ。12/7 8:59まで）
+  assert.strictEqual(pick('half'), -5000);
   assert.strictEqual(pick('none'), 0);
 });
 
