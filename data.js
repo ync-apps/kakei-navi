@@ -17,7 +17,7 @@
   const DATA = {
     asOf: '2026-12-05',
     // endsAt: キャンペーン・割引の終了日（この日を過ぎると自動で計算から外れる）。checkedAt: 個別に確認し直した日（なければ asOf）
-    notice: '料金・キャンペーンは毎週土曜20時に更新しています（データ時点：2026年12月5日）。各社の公式サイトなどで調べた値です。「要確認」が付いた金額は確認できなかったものです。申し込み前に必ず公式サイトで最新の条件を確認してください。店頭限定のキャンペーンや、代理店・家電量販店などの申込窓口が独自に出すキャッシュバックは、ネットで公開されていないものも多いため計算に入れていません。ただし、このサイトからリンクしている代理店・広告ページのキャンペーンは、そのページから申し込んだ場合の金額として計算に入れ、その旨を表示しています。',
+    notice: '料金・キャンペーンは毎週土曜20時に更新しています（データ時点：2026年12月5日。NURO光・So-net光・楽天モバイル・ワイモバイルの期間限定の特典は12月24日に確認）。各社の公式サイトなどで調べた値です。「要確認」が付いた金額は確認できなかったものです。申し込み前に必ず公式サイトで最新の条件を確認してください。店頭限定のキャンペーンや、代理店・家電量販店などの申込窓口が独自に出すキャッシュバックは、ネットで公開されていないものも多いため計算に入れていません。ただし、このサイトからリンクしている代理店・広告ページのキャンペーンは、そのページから申し込んだ場合の金額として計算に入れ、その旨を表示しています。',
 
     areas: [
       { id: 'hokkaido', name: '北海道' },
@@ -750,13 +750,25 @@
       {
         id: 'ym-mnp-s', name: 'ワイモバイル 乗り換え特典（S）', target: 'line', provider: 'ymobile', plans: ['ym-s'], amount: 5000, kind: 'points', mnpOnly: true, group: 'ym-mnp-s',
         todo: [{ phase: 'later', months: 5, text: 'ワイモバイルの「データ増量オプション」を外す（無料は6か月目まで。外さないと月550円かかる）' }],
-        confidence: 'mid', checkedAt: '2026-12-05', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
+        confidence: 'mid', checkedAt: '2026-12-24', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
         conditions: 'SプランにSIMのみの乗り換え。データ増量オプション（6か月無料）の加入が条件。ソフトバンク・LINEMOからは対象外（公式ページは自動で読めず記事で確認）',
+      },
+      {
+        id: 'ym-mnp-s-ny', name: 'ワイモバイル 乗り換え特典（S・年末年始SALE増額）', target: 'line', provider: 'ymobile', plans: ['ym-s'], amount: 15000, kind: 'points', mnpOnly: true, group: 'ym-mnp-s',
+        endsAt: '2027-01-11', /* 1月12日14:59まで。12日は午後で締め切りなので計算は1月11日まで */
+        todo: [{ phase: 'later', months: 5, text: 'ワイモバイルの「データ増量オプション」を外す（無料は6か月目まで。外さないと月550円かかる）' }],
+        confidence: 'mid', checkedAt: '2026-12-24', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
+        conditions: '年末年始SALE（2026年12月18日10:00〜2027年1月12日14:59）。オンラインストアでSプランにSIMのみの乗り換えで15,000円相当（通常5,000円相当）。データ増量オプション（6か月無料）の加入が条件。ソフトバンク・LINEMOからは対象外（公式ページは自動で読めず記事 2026-12-24 更新で確認）',
+      },
+      {
+        id: 'ym-ny-fee', name: 'ワイモバイル 契約事務手数料0円（年末年始SALE）', target: 'line', provider: 'ymobile', amount: 3850, kind: 'cash',
+        endsAt: '2027-01-11', confidence: 'mid', checkedAt: '2026-12-24', receive: 'auto', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
+        conditions: '年末年始SALE（2027年1月12日14:59まで）のオンラインストアでの新規契約・他社からの乗り換えで、契約事務手数料3,850円が無料（公式ページは自動で読めず記事で確認）',
       },
       {
         id: 'ym-new', name: 'ワイモバイル 新規契約特典（M・L）', target: 'line', provider: 'ymobile', plans: ['ym-m', 'ym-l'], amount: 5000, kind: 'points', newLineOnly: true,
         todo: [{ phase: 'later', months: 5, text: 'ワイモバイルの「データ増量オプション」を外す（無料は6か月目まで。外さないと月550円かかる）' }],
-        confidence: 'mid', checkedAt: '2026-12-05', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
+        confidence: 'mid', checkedAt: '2026-12-24', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
         conditions: 'M/LプランにSIMのみの新規契約（5〜18歳は10,000円相当）。データ増量オプション（6か月無料）の加入が条件',
       },
       {
@@ -795,24 +807,14 @@
       {
         id: 'ym-mnp', name: 'ワイモバイル 乗り換え特典（M・L）', target: 'line', provider: 'ymobile', plans: ['ym-m', 'ym-l'], amount: 15000, kind: 'points', mnpOnly: true,
         todo: [{ phase: 'apply', text: 'ワイモバイルは特典が載っているページから SIM のみで申し込む' }, { phase: 'later', months: 5, text: 'ワイモバイルの「データ増量オプション」を外す（無料は6か月目まで。外さないと月550円かかる）' }],
-        confidence: 'mid', checkedAt: '2026-12-05', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
-        conditions: 'M/LプランにSIMのみの乗り換え。データ増量オプション（月550円・6か月無料、その間に外せば0円）の加入が条件。PayPayポイント15,000円相当（ヤフー店は最大21,000円相当）。ソフトバンク・LINEMOからは対象外（記事は2026-11-28更新・終了日未定）',
+        confidence: 'mid', checkedAt: '2026-12-24', source: 'https://selectra.jp/telecom/mobile/ymobile-campaigns',
+        conditions: 'M/LプランにSIMのみの乗り換え。データ増量オプション（月550円・6か月無料、その間に外せば0円）の加入が条件。PayPayポイント15,000円相当（ヤフー店は最大21,000円相当）。ソフトバンク・LINEMOからは対象外（記事は2026-12-24更新・終了日未定）',
       },
       {
         id: 'rakuten-mnp', name: '楽天モバイル 乗り換えポイント', target: 'line', provider: 'rakuten', amount: 10000, kind: 'points', mnpOnly: true, group: 'rakuten-first',
         todo: [{ phase: 'before', text: '楽天モバイルの乗り換えキャンペーンにエントリーする（申込前）' }],
         checkedAt: '2026-12-05', confidence: 'high', receive: 'apply', receiveNote: '事前エントリーが必要。条件達成の翌々月末ごろから3回に分けて受け取り手続き（4,000・3,000・3,000ポイント、有効3か月）', source: 'https://network.mobile.rakuten.co.jp/campaign/mnp/',
         conditions: '他社から電話番号そのまま乗り換え（新規は9,000ポイント）。申込翌月末までに利用開始とRakuten Linkで10秒以上の通話が必要',
-      },
-      {
-        // 楽天マジ得フェスティバル（楽天カードを持っている人の初めての申し込み）。ほかの「初めて申し込み」の特典とは一番多いものだけ（group）
-        id: 'rakuten-majitoku', name: '楽天モバイル初めて申し込み 20,000ポイント（楽天カードを持っている人）', target: 'line', provider: 'rakuten', amount: 20000, kind: 'points', group: 'rakuten-first',
-        onePerHousehold: true, onceKey: 'rakuten-card', endsAt: '2026-12-20', /* Web申込は12月21日10:00まで。21日は朝で締め切りなので計算は20日まで */
-        checkedAt: '2026-12-05', confidence: 'high', receive: 'auto', receiveNote: '2027年2月から5か月、毎月末ごろに4,000ポイント（期間限定）',
-        source: 'https://network.mobile.rakuten.co.jp/campaign/card-mobile-majitoku/', applyUrl: 'https://network.mobile.rakuten.co.jp/campaign/card-mobile-majitoku/',
-        conditions: '楽天マジ得フェスティバル（2026年11月20日〜12月21日10:00のWeb申込）。2026年末時点で有効な楽天カードを持っている人の、楽天モバイル初めての申し込み（新規・乗り換えとも）。クーポン「RKCMJT00000012」。12月31日までに利用開始とRakuten Linkで発信。乗り換え・新規のポイント特典とは併用できない',
-        applyNote: 'キャンペーンページの申し込みボタンから申し込み、クーポン「RKCMJT00000012」が表示されているか確認（12月21日10時まで）',
-        todo: [{ phase: 'before', text: '楽天カードを持っているか確認する（持っていない場合は対象外）' }],
       },
       {
         // 楽天銀行会員向け（常時開催）。楽天銀行利用者3,000ポイント＋乗り換え10,000／新規9,000ポイント。ほかの「初めて申し込み」の特典とは一番多いものだけ（group）
@@ -852,11 +854,11 @@
         todo: [{ phase: 'after', text: 'auひかり「乗りかえスタートサポート」の申請書と、今の光回線の解約金がわかる明細を送る（申込から12か月以内）' }],
       },
       {
-        id: 'nuro-cb', name: 'NURO光 キャッシュバック', target: 'hikari', provider: 'nuro', amount: 10000, kind: 'cash',
-        endsAt: '2026-12-06', notWithLink: 'hikari:nuro', /* 広告リンク先の特典とは併用できない */
+        id: 'nuro-cb', name: 'NURO光 キャッシュバック', target: 'hikari', provider: 'nuro', amount: 20000, kind: 'cash',
+        endsAt: '2026-12-27', notWithLink: 'hikari:nuro', /* 広告リンク先の特典とは併用できない */
         todo: [{ phase: 'later', months: 17, text: 'NURO光のキャッシュバック受け取り手続き（開通17か月後に届くメールから。期限あり）' }],
-        checkedAt: '2026-12-05', confidence: 'high', receive: 'apply', receiveNote: '開通17か月後に届くメールからマイページで口座を指定（手続き期間45日）', source: 'https://www.nuro.jp/',
-        conditions: '期間限定（12月7日8:59まで。最終日は12月6日として計算）。2.5ギガ10,000円（10ギガは20,000円）。2年割かU29応援割の申込・申込から12か月後の月末までに開通・支払方法の登録・受け取りまで継続が条件',
+        checkedAt: '2026-12-24', confidence: 'high', receive: 'apply', receiveNote: '開通17か月後に届くメールからマイページで口座を指定（手続き期間45日）', source: 'https://www.nuro.jp/',
+        conditions: '期間限定（12月28日8:59まで。最終日は12月27日として計算）。2.5ギガ・10ギガとも20,000円。2年割かU29応援割の申込・申込から12か月後の月末までに開通・支払方法の登録・受け取りまで継続が条件',
       },
       {
         // 広告（PR）リンク先の特別ページ（nuro.jp/hikari/pr/sp/）からの申込だけの特典。affiliate.js に NURO光のリンクがあるときだけ計算に入る
@@ -882,11 +884,11 @@
         todo: [{ phase: 'later', months: 5, text: 'NURO光の乗り換え特典：届いたシートに今の光回線の解約金の証明書を貼って返送する' }],
       },
       {
-        id: 'sonet-cb', name: 'So-net光 新設キャッシュバック', target: 'hikari', provider: 'sonet-hikari', amount: 5000, kind: 'cash',
-        endsAt: '2026-12-06', newOnly: true, checkedAt: '2026-12-05',
+        id: 'sonet-cb', name: 'So-net光 新設キャッシュバック', target: 'hikari', provider: 'sonet-hikari', amount: 10000, kind: 'cash',
+        endsAt: '2027-01-04', newOnly: true, checkedAt: '2026-12-24',
         todo: [{ phase: 'later', months: 17, text: 'So-net光のキャッシュバックの口座手続き（開通17か月後の15日から45日間。過ぎると受け取れない）' }],
         confidence: 'high', receive: 'apply', receiveNote: '開通17か月後の15日から45日間に、マイページかSo-net会員アプリで受取口座を指定', source: 'https://www.so-net.ne.jp/access/hikari/1g/',
-        conditions: '2026年12月1日0:00〜12月6日23:59の申込（このページからの申込）。So-net 光 1ギガの新設のみ（転用・事業者変更は対象外）。開通17か月後の15日から45日間に受け取り手続き。開通・支払方法の登録など細かい条件は公式ページで確認',
+        conditions: '2026年12月21日〜2027年1月4日の申込（このページからの申込）。So-net 光 1ギガの新設のみ（転用・事業者変更は対象外）。開通17か月後の15日から45日間に受け取り手続き。開通・支払方法の登録など細かい条件は公式ページで確認',
       },
       {
         // 広告（PR）リンク先の特別ページ（join.biglobe.ne.jp/ftth/hikari/lp/af/）の特典。affiliate.js に ビッグローブ光のリンクがあるときだけ計算に入る

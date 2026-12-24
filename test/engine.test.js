@@ -142,8 +142,8 @@ test('申請が必要な特典の扱いを選べる（NURO光）', () => {
     const it = x.items.find((i) => i.label.startsWith('NURO光 キャッシュバック'));
     return it ? it.amount : 0;
   };
-  assert.strictEqual(pick('full'), -10000); // 10,000円（2.5ギガ。12/7 8:59まで）
-  assert.strictEqual(pick('half'), -5000);
+  assert.strictEqual(pick('full'), -20000); // 20,000円（12/28 8:59まで）
+  assert.strictEqual(pick('half'), -10000);
   assert.strictEqual(pick('none'), 0);
 });
 
@@ -240,23 +240,25 @@ test('DUEMO用の文：1行目がタイトル、金額と期限の行がある',
 test('終了日を過ぎたキャンペーンは計算から外れる', () => {
   const has = (today) => {
     const r = E.compare(baseInput({ options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today } }), data);
-    return find(r, (y) => y.combo.mobile.every((b) => b === 'rakuten')).items.some((i) => i.label.startsWith('楽天モバイル初めて申し込み 20,000'));
+    return find(r, (y) => y.combo.hikari === 'nuro').items.some((i) => i.label.startsWith('NURO光 キャッシュバック'));
   };
-  // 楽天マジ得（楽天カードの人の20,000）：申込は12/21 10:00まで。21日は朝で締め切りなので、計算に入るのは20日まで
-  assert.strictEqual(has('2026-12-20'), true);
-  assert.strictEqual(has('2026-12-21'), false);
+  // NURO光のキャッシュバック：申込は12/28 8:59まで。28日は朝で締め切りなので、計算に入るのは27日まで
+  assert.strictEqual(has('2026-12-27'), true);
+  assert.strictEqual(has('2026-12-28'), false);
 });
 
 test('やることリスト：締切のある特典は申込の期限がその日になる', () => {
-  const input = baseInput({ options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today: '2026-12-18' } });
+  const input = baseInput({ options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today: '2027-01-08' } });
   const r = E.compare(input, data);
-  const x = find(r, (y) => y.combo.mobile.every((b) => b === 'rakuten'));
-  const t = E.buildTodos(x, input, data).find((y) => y.text.startsWith('楽天カードを持っているか確認'));
-  assert.strictEqual(E.dueOf(t, '2026-12-18').getDate(), 20);
-  // 楽天モバイルの申し込み自体も、締切（12/21 10時 → 計算は20日まで）が期限になる
-  const ap = E.buildTodos(x, input, data).find((y) => y.text.startsWith('楽天モバイルに'));
-  assert.strictEqual(E.dueOf(ap, '2026-12-18').getDate(), 20);
-  assert.ok(ap.url.includes('card-mobile-majitoku'));
+  // ワイモバイルの年末年始SALE：1/12 14:59まで → 計算は1/11までなので、申し込みの期限も1/11
+  const ym = E.buildTodos(find(r, allSame('ymobile')), input, data).find((y) => y.text.startsWith('ワイモバイルに'));
+  const due = E.dueOf(ym, '2027-01-08');
+  assert.deepStrictEqual([due.getMonth() + 1, due.getDate()], [1, 11]);
+  // キャンペーンページから申し込む必要がある特典は、そのページが申し込み先になる
+  const bank = data.campaigns.find((c) => c.id === 'rakuten-bank-member-mnp');
+  const ap = E.buildTodos(find(r, allSame('rakuten')), input, data).find((y) => y.text.startsWith('楽天モバイルに'));
+  assert.ok(bank.applyUrl);
+  assert.strictEqual(ap.url, bank.applyUrl);
 });
 
 test('期間限定の料金は期間が過ぎると通常料金になる（NURO光 2年割は24か月まで）', () => {
@@ -429,16 +431,14 @@ test('比べるものを選べる：電気だけ比べると、スマホ・光�
   assert.deepStrictEqual(Object.keys(r.counts).filter((k) => r.counts[k] > 0), ['electric']);
 });
 
-test('楽天モバイルの初めて申し込み特典は併用できず、一番多いものだけ（楽天カード・楽天銀行の特典はそれぞれ家族で1回）', () => {
+test('楽天モバイルの初めて申し込み特典は併用できず、一番多いものだけ（楽天銀行の特典は家族で1回）', () => {
   const pts = (today) => {
     const r = E.compare(baseInput({ options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today } }), data);
     const x = find(r, (y) => y.combo.mobile.every((b) => b === 'rakuten'));
     return x.items.filter((i) => i.campaign && i.campaign.provider === 'rakuten').map((i) => -i.amount);
   };
-  // 12/20までは、1人目が楽天カードの20,000（家族で1回）、2人目が楽天銀行会員向け13,000（家族で1回）。1人で両方はもらえない
-  assert.deepStrictEqual(pts('2026-11-23'), [20000, 13000]);
-  // 12/21以降は楽天銀行会員向け13,000（家族で1人分）。2人目は乗り換えの10,000
-  assert.deepStrictEqual(pts('2026-12-21'), [13000, 10000]);
+  // 楽天銀行会員向け13,000（家族で1人分）。2人目は乗り換えの10,000。1人で両方はもらえない
+  assert.deepStrictEqual(pts('2026-12-24'), [13000, 10000]);
 });
 
 test('11/15の総点検で足した特典が計算に入る', () => {
