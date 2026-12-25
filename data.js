@@ -266,6 +266,11 @@
         note: '1ギガ3年プラン。工事費は特典で実質0円',
       },
       {
+        id: 'biglobe-hikari-plus', name: 'BIGLOBE光プラス', type: 'collab', confidence: 'high', checkedAt: '2026-12-25', source: 'https://join.biglobe.ne.jp/ftth/hikari/plus/lp/af/',
+        price: { house: 6578, mansion: 5500 }, setupFee: 4950, construction: { house: 39600, mansion: 39600 }, constructionFree: true,
+        note: '1ギガ。光回線＋5G通信。必須のホームルーターのレンタル料（月858円）込み。工事費は特典で実質0円（分割の途中で解約すると残りを支払う）。開通までの最大3か月無料は計算に入れていない',
+      },
+      {
         id: 'rakuten-hikari', name: '楽天ひかり', type: 'collab', confidence: 'high', source: 'https://network.mobile.rakuten.co.jp/hikari/',
         price: { house: 5280, mansion: 4180 }, setupFee: 880, setupFeeHenkou: 1980, setupConfidence: 'high', setupSource: 'https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/', /* 初期登録費：フレッツ光を使っていない人880円、転用・事業者変更1,980円 */ construction: { house: 22000, mansion: 22000 }, constructionFree: true,
         note: '工事費はポイント進呈で実質0円',
@@ -425,14 +430,14 @@
         id: 'au-smartvalue', name: 'auスマートバリュー', target: 'line', group: 'home', confidence: 'high',
         todo: [{ phase: 'after', text: 'auスマートバリューを申し込む（光回線の開通後）' }],
         source: 'https://www.au.com/mobile/charge/smartphone/plan/sp-mini-plus/', note: '「ネット＋電話」が条件（光電話の月額は下の「セット割に必要な光電話代」で計算）。対象の光回線：auひかり・ビッグローブ光・So-net光・eo光・コミュファ光・ピカラ光・メガ・エッグ・BBIQ など', checkedAt: '2026-11-15',
-        requires: { mobile: ['au'], hikari: ['au-hikari', 'biglobe-hikari', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
+        requires: { mobile: ['au'], hikari: ['au-hikari', 'biglobe-hikari', 'biglobe-hikari-plus', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
         plans: { 'au-mini-1': 1100, 'au-mini-3': 1100, 'au-mini-5': 1100, 'au-max': 1100 },
       },
       {
         id: 'uq-home-net', name: 'UQ 自宅セット割（インターネットコース）', target: 'line', group: 'home', confidence: 'high',
         todo: [{ phase: 'after', text: 'UQ 自宅セット割を申し込む（光回線の開通後）' }],
         source: 'https://www.uqwimax.jp/mobile/newplan/setwari/jitaku/', note: '「ネット＋電話」が条件（光電話の月額は下の「セット割に必要な光電話代」で計算）。コミコミプランバリューは対象外', checkedAt: '2026-11-15',
-        requires: { mobile: ['uq'], hikari: ['au-hikari', 'biglobe-hikari', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
+        requires: { mobile: ['uq'], hikari: ['au-hikari', 'biglobe-hikari', 'biglobe-hikari-plus', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
         plans: { 'uq-tokutoku-5': 1100, 'uq-tokutoku-30': 1100 },
       },
       {
@@ -475,7 +480,7 @@
         // auスマートバリュー・UQ 自宅セット割は「ネット＋電話」が条件。光電話の月額（約770円）を足す（auひかりは月額に電話代を入れてあるので除く）
         id: 'au-set-phone', name: 'auスマートバリュー・自宅セット割に必要な光電話代', target: 'hikari', amount: -770, confidence: 'mid', checkedAt: '2026-11-28',
         source: 'https://www.au.com/mobile/charge/charge-discount/smartvalue/', note: '公式の例で光電話 月770円。光回線の会社により金額が少し違う',
-        requires: { mobile: ['au', 'uq'], hikari: ['biglobe-hikari', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
+        requires: { mobile: ['au', 'uq'], hikari: ['biglobe-hikari', 'biglobe-hikari-plus', 'sonet-hikari', 'eo-hikari', 'commufa', 'pikara', 'megaegg', 'bbiq'] },
       },
       {
         id: 'rakuten-hikari-point', name: '楽天ひかり＋楽天モバイル ポイント還元', target: 'hikari', pointAmount: 1000, confidence: 'high', checkedAt: '2026-12-05',
@@ -901,6 +906,18 @@
           { phase: 'apply', text: 'ビッグローブ光を申し込む（リンク先のページで、クーポン「BWS」を入力）' },
           { phase: 'later', months: 11, amount: 35000, text: 'ビッグローブ光キャッシュバック（35,000円）の受け取り手続き（12か月目の2日から45日以内）' },
           { phase: 'later', months: 23, amount: 30000, text: 'ビッグローブ光キャッシュバック（クーポン分30,000円）の受け取り手続き（24か月目の2日から45日以内）' },
+        ],
+      },
+      {
+        id: 'biglobe-plus-pr-cb', name: 'BIGLOBE光プラス キャッシュバック（広告ページ・クーポン）', target: 'hikari', provider: 'biglobe-hikari-plus', amount: 73000, kind: 'cash',
+        viaLink: 'hikari:biglobe-hikari-plus', checkedAt: '2026-12-25', confidence: 'high', receive: 'apply',
+        receiveNote: '12か月目に45,000円、24か月目に28,000円（クーポン分）。それぞれマイページで手続き（CASH POSTで口座へ）',
+        source: 'https://join.biglobe.ne.jp/ftth/hikari/plus/lp/af/',
+        conditions: '1ギガ。リンク先のページから、クーポン「PLS」を入力して申し込む。申込から6か月以内に開通。受け取り月まで解約しないこと',
+        todo: [
+          { phase: 'apply', text: 'BIGLOBE光プラスを申し込む（リンク先のページで、クーポン「PLS」を入力）' },
+          { phase: 'later', months: 11, amount: 45000, text: 'BIGLOBE光プラス キャッシュバック（45,000円）の受け取り手続き（12か月目）' },
+          { phase: 'later', months: 23, amount: 28000, text: 'BIGLOBE光プラス キャッシュバック（クーポン分28,000円）の受け取り手続き（24か月目の2日から45日以内）' },
         ],
       },
       {
