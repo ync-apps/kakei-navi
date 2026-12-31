@@ -292,6 +292,26 @@ test('So-net光の新設キャッシュバックは事業者変更では対象�
   assert.strictEqual(has('docomo-hikari'), false);
 });
 
+test('So-net光の広告ページ：現金8万円・4万円で計算し、公式だけの月額割引と工事費無料は使わない', () => {
+  const run = (current, housing, links) => {
+    const r = E.compare(baseInput({ housing, hikari: { use: true, current, currentMonthly: 4400, cancelFee: 0 }, options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today: '2026-12-31', links } }), data);
+    return find(r, (y) => y.combo.hikari === 'sonet-hikari');
+  };
+  const L = { 'hikari:sonet-hikari': 'https://example.com/a8' };
+  const has = (x, t) => x.items.some((i) => i.label.includes(t));
+  for (const housing of ['house', 'mansion']) {
+    const off = run('none', housing, {});
+    const pr = run('none', housing, L);
+    assert.ok(!has(off, 'So-net光 キャッシュバック（広告ページ') && !has(off, 'So-net光 工事費') && has(off, '新設の月額割引'));
+    assert.strictEqual(pr.items.find((i) => i.label.startsWith('So-net光 キャッシュバック（広告ページ・新設')).amount, -80000);
+    assert.strictEqual(pr.items.find((i) => i.label === 'So-net光 工事費').amount, 39600);
+    assert.ok(!has(pr, '月額割引') && !has(pr, 'So-net光 新設キャッシュバック'));
+    const h = run('docomo-hikari', housing, L);
+    assert.strictEqual(h.items.find((i) => i.label.startsWith('So-net光 キャッシュバック（広告ページ・転用')).amount, -40000);
+    assert.ok(!has(h, 'So-net光 工事費') && !has(h, '月額割引'));
+  }
+});
+
 test('広告ページの特典：リンクを貼った会社だけ、リンク先の特典で計算する', () => {
   const today = '2026-11-13';
   const opts = (links) => ({ includePoints: true, excludeUnverified: true, applyPolicy: 'full', today, links });

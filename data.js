@@ -282,8 +282,8 @@
       },
       {
         id: 'sonet-hikari', name: 'So-net光', type: 'collab', confidence: 'high', checkedAt: '2026-11-15', source: 'https://www.so-net.ne.jp/access/hikari/',
-        price: { house: 5995, mansion: 4895 }, setupFee: 6050, construction: { house: 39600, mansion: 39600 }, constructionFree: true,
-        note: 'So-net 光 M（1ギガ）。契約期間なし。工事費39,600円の実質無料は新設のみ',
+        price: { house: 5995, mansion: 4895 }, setupFee: 6050, construction: { house: 39600, mansion: 39600 }, constructionFree: true, constructionPaidWithLink: 'hikari:sonet-hikari', /* 広告ページ（PR）には工事費の実質無料がない（2026-12-31確認） */
+        note: 'So-net 光 M（1ギガ）。契約期間なし。工事費39,600円の実質無料は公式ページからの新設のみ（広告ページからの申込は対象外）',
       },
       {
         id: 'en-hikari', name: 'enひかり', type: 'collab', confidence: 'high', source: 'https://enhikari.jp/',
@@ -510,11 +510,11 @@
         requires: { hikari: ['iij-hikari'] },
       },
       {
-        id: 'sonet-new', name: 'So-net光 新設の月額割引（戸建・11か月）', target: 'hikari', amount: 2015, months: 11, housing: ['house'], newOnly: true, confidence: 'high', checkedAt: '2026-11-15',
+        id: 'sonet-new', notWithLink: 'hikari:sonet-hikari', name: 'So-net光 新設の月額割引（戸建・11か月）', target: 'hikari', amount: 2015, months: 11, housing: ['house'], newOnly: true, confidence: 'high', checkedAt: '2026-11-15',
         source: 'https://www.so-net.ne.jp/access/hikari/', requires: { hikari: ['sonet-hikari'] },
       },
       {
-        id: 'sonet-new-m', name: 'So-net光 新設の月額割引（マンション・11か月）', target: 'hikari', amount: 915, months: 11, housing: ['mansion'], newOnly: true, confidence: 'high', checkedAt: '2026-11-15',
+        id: 'sonet-new-m', notWithLink: 'hikari:sonet-hikari', name: 'So-net光 新設の月額割引（マンション・11か月）', target: 'hikari', amount: 915, months: 11, housing: ['mansion'], newOnly: true, confidence: 'high', checkedAt: '2026-11-15',
         source: 'https://www.so-net.ne.jp/access/hikari/', requires: { hikari: ['sonet-hikari'] },
       },
       {
@@ -578,11 +578,11 @@
         requires: { hikari: ['eo-hikari'] },
       },
       {
-        id: 'sonet-henkou', name: 'So-net光 事業者変更の月額割引（戸建・5か月）', target: 'hikari', amount: 2015, months: 5, housing: ['house'], henkouOnly: true, confidence: 'high', checkedAt: '2026-11-15',
+        id: 'sonet-henkou', notWithLink: 'hikari:sonet-hikari', name: 'So-net光 事業者変更の月額割引（戸建・5か月）', target: 'hikari', amount: 2015, months: 5, housing: ['house'], henkouOnly: true, confidence: 'high', checkedAt: '2026-11-15',
         source: 'https://www.so-net.ne.jp/access/hikari/1g/', requires: { hikari: ['sonet-hikari'] },
       },
       {
-        id: 'sonet-henkou-m', name: 'So-net光 事業者変更の月額割引（マンション・5か月）', target: 'hikari', amount: 915, months: 5, housing: ['mansion'], henkouOnly: true, confidence: 'high', checkedAt: '2026-11-15',
+        id: 'sonet-henkou-m', notWithLink: 'hikari:sonet-hikari', name: 'So-net光 事業者変更の月額割引（マンション・5か月）', target: 'hikari', amount: 915, months: 5, housing: ['mansion'], henkouOnly: true, confidence: 'high', checkedAt: '2026-11-15',
         source: 'https://www.so-net.ne.jp/access/hikari/1g/', requires: { hikari: ['sonet-hikari'] },
       },
       {
@@ -889,11 +889,36 @@
         todo: [{ phase: 'later', months: 5, text: 'NURO光の乗り換え特典：届いたシートに今の光回線の解約金の証明書を貼って返送する' }],
       },
       {
-        id: 'sonet-cb', name: 'So-net光 新設キャッシュバック', target: 'hikari', provider: 'sonet-hikari', amount: 10000, kind: 'cash',
+        id: 'sonet-cb', notWithLink: 'hikari:sonet-hikari', name: 'So-net光 新設キャッシュバック', target: 'hikari', provider: 'sonet-hikari', amount: 10000, kind: 'cash',
         endsAt: '2027-01-04', newOnly: true, checkedAt: '2026-12-24',
         todo: [{ phase: 'later', months: 17, text: 'So-net光のキャッシュバックの口座手続き（開通17か月後の15日から45日間。過ぎると受け取れない）' }],
         confidence: 'high', receive: 'apply', receiveNote: '開通17か月後の15日から45日間に、マイページかSo-net会員アプリで受取口座を指定', source: 'https://www.so-net.ne.jp/access/hikari/1g/',
         conditions: '2026年12月21日〜2027年1月4日の申込（このページからの申込）。So-net 光 1ギガの新設のみ（転用・事業者変更は対象外）。開通17か月後の15日から45日間に受け取り手続き。開通・支払方法の登録など細かい条件は公式ページで確認',
+      },
+      // 広告（PR）リンク先のページの特典。公式ページの月額割引・工事費の実質無料・1万円とは別で、リンクがあるときだけ計算に入る
+      {
+        id: 'sonet-pr-cb', name: 'So-net光 キャッシュバック（広告ページ・新設）', target: 'hikari', provider: 'sonet-hikari', amount: 80000, kind: 'cash',
+        viaLink: 'hikari:sonet-hikari', newOnly: true, checkedAt: '2026-12-31', confidence: 'high', receive: 'apply',
+        receiveNote: '開通12か月後に20,000円、24か月後に60,000円。それぞれ15日から45日間に、マイページかSo-net会員アプリで受取口座を指定',
+        source: 'https://www.so-net.ne.jp/access/hikari/lp/seo/',
+        conditions: '1ギガの新設。リンク先のページからWebで申し込む（電話は対象外）。So-netへの新規入会のみ。申込から6か月後の末日までに支払方法を登録して開通。受け取りまで解約・コース変更しないこと。公式ページの月額割引・工事費の実質無料は付かない',
+        todo: [
+          { phase: 'apply', text: 'So-net光 1ギガを申し込む（リンク先のページからWebで。ほかのページや電話だと対象外）' },
+          { phase: 'later', months: 12, amount: 20000, text: 'So-net光キャッシュバック1回目（20,000円）の口座手続き（開通12か月後の15日から45日間）' },
+          { phase: 'later', months: 24, amount: 60000, text: 'So-net光キャッシュバック2回目（60,000円）の口座手続き（開通24か月後の15日から45日間）' },
+        ],
+      },
+      {
+        id: 'sonet-pr-cb-henkou', name: 'So-net光 キャッシュバック（広告ページ・転用・事業者変更）', target: 'hikari', provider: 'sonet-hikari', amount: 40000, kind: 'cash',
+        viaLink: 'hikari:sonet-hikari', henkouOnly: true, checkedAt: '2026-12-31', confidence: 'high', receive: 'apply',
+        receiveNote: '開通12か月後に10,000円、24か月後に30,000円。それぞれ15日から45日間に、マイページかSo-net会員アプリで受取口座を指定',
+        source: 'https://www.so-net.ne.jp/access/hikari/lp/seo/',
+        conditions: '1ギガの転用・事業者変更。リンク先のページからWebで申し込む（電話は対象外）。So-netへの新規入会のみ。申込から6か月後の末日までに支払方法を登録して開通。受け取りまで解約・コース変更しないこと。公式ページの月額割引は付かない',
+        todo: [
+          { phase: 'apply', text: 'So-net光 1ギガを申し込む（リンク先のページからWebで。事業者変更承諾番号を先に取っておく。ほかのページや電話だと対象外）' },
+          { phase: 'later', months: 12, amount: 10000, text: 'So-net光キャッシュバック1回目（10,000円）の口座手続き（開通12か月後の15日から45日間）' },
+          { phase: 'later', months: 24, amount: 30000, text: 'So-net光キャッシュバック2回目（30,000円）の口座手続き（開通24か月後の15日から45日間）' },
+        ],
       },
       {
         // 広告（PR）リンク先の特別ページ（join.biglobe.ne.jp/ftth/hikari/lp/af/）の特典。affiliate.js に ビッグローブ光のリンクがあるときだけ計算に入る
