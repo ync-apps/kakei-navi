@@ -1034,6 +1034,17 @@
         ],
       },
       {
+        id: 'au-hikari-next', name: 'auひかり 代理店キャッシュバック', agent: '株式会社NEXT', target: 'hikari', provider: 'au-hikari', amount: 46000, kind: 'cash',
+        viaLink: 'hikari:au-hikari',
+        checkedAt: '2026-12-31', confidence: 'high', receive: 'apply', receiveNote: '成約後に届くSMSのフォームで振込口座を登録（電話でも可）。開通の翌月末ごろに振込',
+        source: 'https://www.auhikari-norikae.com/lp3/campaign.php',
+        conditions: 'ホーム1ギガで、プロバイダに「BIGLOBE」を選んだ場合（ほかのプロバイダは20,000円減額）。オプション不要。申込月を含む6か月目の月末までに開通。開通月を含めて8か月以上継続しないと全額返金の場合あり。同じ住所・名義で過去に申込があると対象外。工事費の割引・乗りかえスタートサポートなどの公式特典と併用できる',
+        todo: [
+          { phase: 'apply', text: 'auひかりを申し込む（リンク先は代理店の株式会社NEXT。プロバイダは「BIGLOBE」を選ぶ。ほかの窓口だとこのキャッシュバックは対象外）' },
+          { phase: 'after', text: 'auひかりの代理店キャッシュバック：SMSで届くフォームから振込口座を登録する' },
+        ],
+      },
+      {
         id: 'commufa-elidea', name: 'コミュファ光 代理店キャッシュバック', agent: 'エルアイデア株式会社', target: 'hikari', provider: 'commufa', amount: 25000, kind: 'cash',
         viaLink: 'hikari:commufa',
         checkedAt: '2026-12-05', confidence: 'high', receive: 'apply', receiveNote: '申込後の確認の電話で振込口座（契約者本人名義）を伝える。光ネットの開通確認の翌営業日に振込',

@@ -312,6 +312,15 @@ test('So-net光の広告ページ：現金8万円・4万円で計算し、公式
   }
 });
 
+test('auひかりの代理店キャッシュバック：リンクがあるときだけ46,000円、解約金の補填とも併用', () => {
+  const run = (links) => find(E.compare(baseInput({ housing: 'house', hikari: { use: true, current: 'docomo-hikari', currentMonthly: 4400, cancelFee: 50000 }, options: { includePoints: true, excludeUnverified: true, applyPolicy: 'full', today: '2026-12-31', links } }), data), (y) => y.combo.hikari === 'au-hikari');
+  const cb = (x) => x.items.find((i) => i.label.startsWith('auひかり 代理店キャッシュバック'));
+  assert.ok(!cb(run({})));
+  const x = run({ 'hikari:au-hikari': 'https://example.com/a8' });
+  assert.strictEqual(cb(x).amount, -46000);
+  assert.strictEqual(x.items.find((i) => i.label.startsWith('auひかり 乗りかえスタートサポート')).amount, -30000);
+});
+
 test('広告ページの特典：リンクを貼った会社だけ、リンク先の特典で計算する', () => {
   const today = '2026-11-13';
   const opts = (links) => ({ includePoints: true, excludeUnverified: true, applyPolicy: 'full', today, links });
