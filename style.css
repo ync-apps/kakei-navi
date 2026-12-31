@@ -205,13 +205,13 @@ details.breakdown summary { cursor: pointer; font-size: .85rem; color: var(--acc
 }
 
 /* 広告・申込リンク */
-.pr-disclosure { margin: 14px 0 0; font-size: .78rem; color: var(--muted); }
+.pr-disclosure { margin: 14px 0 0; font-size: 1rem; color: var(--text); }
 .todo-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
 .btn-signup {
   white-space: nowrap; padding: 6px 10px; border-radius: 999px; text-align: center; font-size: .8rem; font-weight: 700;
   background: #8a6400; color: #fff !important; text-decoration: none !important; /* 白文字とのコントラスト 5:1 以上 */
 }
-.pr { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 4px; font-size: .65rem; background: rgba(255,255,255,.3); vertical-align: 1px; }
+.pr { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 4px; font-size: 1em; background: rgba(255,255,255,.3); vertical-align: 1px; }
 .foot-links a { color: var(--muted); margin-right: 8px; }
 
 /* 規約などの文書ページ */
@@ -242,7 +242,7 @@ a.btn-copyall.done { background: var(--accent-soft); }
 .apply-panel ul { margin: 8px 0; padding-left: 1.2em; }
 .apply-panel li { margin-bottom: 6px; }
 .apply-panel .btn-apply { display: inline-block; margin: 6px 0; padding: 10px 18px; font-size: .95rem; white-space: normal; }
-.pr-note { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
+.pr-note { margin: 10px 0 0; font-size: 1rem; color: var(--text); }
 .cmp-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .cmp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
 .cmp-chip:has(input:checked) { border-color: var(--accent); background: var(--accent); color: #fff; }
